@@ -133,6 +133,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
+          find . -type f \( -name "*.gradle" -o -name "*.gradle.kts" -o -name "*.toml" \) -exec sed -i 's/2\.2\.21/2.0.21/g' {} +
           if [[ ! -f "gradle/wrapper/gradle-wrapper.jar" ]]; then
             GRADLE_VER=$(grep -oP 'gradle-\K[0-9.]+' gradle/wrapper/gradle-wrapper.properties || echo "8.5")
             gradle wrapper --gradle-version "$GRADLE_VER"
