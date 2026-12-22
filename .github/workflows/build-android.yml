@@ -128,7 +128,7 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           echo "Android project root: $PROJECT_DIR"
 
-      -       - name: Build debug APK
+      - name: Build debug APK
         shell: bash
         run: |
           set -euo pipefail
@@ -138,7 +138,6 @@ jobs:
             gradle wrapper --gradle-version "$GRADLE_VER"
           fi
           ./gradlew assembleDebug --stacktrace
-
 
       - name: Collect APK files
         shell: bash
